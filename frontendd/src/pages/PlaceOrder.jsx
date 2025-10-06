@@ -7,6 +7,7 @@ import { ShopContext } from "../context/ShopContext";
 import axios from "axios";
 import { toast } from "react-toastify";
 
+
 const PlaceOrder = () => {
   const [method, setMethod] = useState("cod");
   const {
@@ -69,7 +70,7 @@ const PlaceOrder = () => {
 
         case "cod":
           const response = await axios.post( 
-            "http://localhost:8001/api/order/place",
+            `${backendUrl}/api/order/place`,
             orderData,
             { headers: { token } }
           );
@@ -85,7 +86,7 @@ const PlaceOrder = () => {
         // --------------- stripe ------------------
         case "stripe":
           const responseStripe = await axios.post(
-            "http://localhost:8001/api/order/stripe",
+            `${backendUrl}/api/order/stripe`,
             orderData,
             { headers: { token } }
           );

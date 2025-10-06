@@ -15,7 +15,7 @@ const Login = () => {
     try {
       if (currentState === "Sign Up") {
         const response = await axios.post(
-          "http://localhost:8001/api/user/register",
+          `${backendUrl}/api/user/register`,
           { name, email, password }
         );
         if (response.data.success) {
@@ -26,7 +26,7 @@ const Login = () => {
         }
       } else {
         const response = await axios.post(
-          "http://localhost:8001/api/user/login",
+          `${backendUrl}/api/user/login`,
           { email, password } 
         ); 
         if (response.data.success) {

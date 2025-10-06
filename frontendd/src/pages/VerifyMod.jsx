@@ -19,7 +19,7 @@ const VerifyMod = () => {
         return null;
       }
       const response = await axios.post(
-        "http://localhost:8001/api/order/verifyStripe",
+        `${backendUrl}/api/order/verifyStripe`,
         { success, orderId },
         { headers: { token } }
       );

@@ -15,7 +15,7 @@ const Orders = () => {
       }
 
       const response = await axios.post(
-        "http://localhost:8001/api/order/userorders",
+        `${backendUrl}/api/order/userorders`,
         {},
         { headers: { token } }
       );

@@ -9,7 +9,7 @@ export const ShopContext = createContext();
 const ShopContextProvider = (props) => {
   const currency = "₹";
   const delivery_fee = 10;
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8001";
+  const backendUrl = import.meta.env.VITE_BACKEND_URL
   const [search, setSearch] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});
@@ -39,7 +39,7 @@ const ShopContextProvider = (props) => {
     if(token) {
       try {
 
-        await axios.post("http://localhost:8001/api/cart/add" , {itemId , size} , {headers:{token}})
+        await axios.post(`${backendUrl}/api/cart/add` , {itemId , size} , {headers:{token}})
         
       } catch (error) {
         console.log(error);
@@ -70,7 +70,7 @@ const ShopContextProvider = (props) => {
 
     if(token){
       try {
-        await axios.post("http://localhost:8001/api/cart/update", {itemId , size ,quantity}, {headers:{token}})
+        await axios.post(`${backendUrl}/api/cart/update`, {itemId , size ,quantity}, {headers:{token}})
       } catch (error) {
         console.log(error)
         toast.message(error.message) 
